@@ -5,7 +5,6 @@ import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { createSupabaseClient } from '@/lib/supabaseClient';
 import KpiCards from "@/components/KpiCards"
-import { Suspense } from "react"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 
 export default function DashboardPage() {
@@ -47,9 +46,7 @@ export default function DashboardPage() {
         <p className="text-muted-foreground">Welcome back, {session.user.email}.</p>
       </div>
 
-      <Suspense fallback={<DashboardSkeleton />}>
-        <KpiCards />
-      </Suspense>
+      <KpiCards />
 
       <Card>
         <CardHeader><CardTitle>Quick Actions</CardTitle></CardHeader>
