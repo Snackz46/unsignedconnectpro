@@ -11,11 +11,16 @@ export default function DashboardPage() {
   const [session, setSession] = useState<any>(null);
   const [loading, setLoading] = useState(true);
   const router = useRouter();
-  const supabase = createSupabaseClient();
 
   useEffect(() => {
     const checkSession = async () => {
-      const { data: { session } } = await supabase.auth.getSession();
+      const supabaseClient = createSupabaseClient();
+      if (!supabaseClient) {
+        setLoading(false);
+        return;
+      }
+      
+      const { data: { session } } = await supabaseClient.auth.getSession();
       if (!session) {
         router.push('/');
       } else {
@@ -25,7 +30,7 @@ export default function DashboardPage() {
     };
 
     checkSession();
-  }, [router, supabase.auth]);
+  }, [router]);
 
   if (loading) {
     return (

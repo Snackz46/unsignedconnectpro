@@ -14,12 +14,17 @@ export default function MarketingPage() {
   const [authLoading, setAuthLoading] = useState(true)
   const [error, setError] = useState('')
   const router = useRouter()
-  const supabase = createSupabaseClient()
 
   useEffect(() => {
     const checkSession = async () => {
       try {
-        const { data: { session } } = await supabase.auth.getSession();
+        const supabaseClient = createSupabaseClient();
+        if (!supabaseClient) {
+          setAuthLoading(false);
+          return;
+        }
+        
+        const { data: { session } } = await supabaseClient.auth.getSession();
         if (session) {
           router.push('/dashboard');
           return;
@@ -31,14 +36,19 @@ export default function MarketingPage() {
     };
 
     checkSession();
-  }, [router, supabase.auth]);
+  }, [router]);
 
   const handleSignIn = async (e: React.FormEvent) => {
     e.preventDefault()
     setError('')
     setLoading(true)
     try {
-      const { error } = await supabase.auth.signInWithOtp({
+      const supabaseClient = createSupabaseClient();
+      if (!supabaseClient) {
+        throw new Error('Supabase client not available');
+      }
+      
+      const { error } = await supabaseClient.auth.signInWithOtp({
         email,
         options: {
           emailRedirectTo: `${window.location.origin}/dashboard`,
