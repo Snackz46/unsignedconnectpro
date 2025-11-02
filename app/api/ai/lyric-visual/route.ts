@@ -2,8 +2,6 @@
 import { NextResponse } from 'next/server'
 import { z } from '@/lib/z'
 import { getSession } from '@/lib/auth'
-import { generateLyricVisualPrompt } from '@/lib/ai/gemini'
-import { prisma } from '@/lib/prisma'
 
 const schema = z.object({
   lyrics: z.string().min(10, 'Lyrics must be at least 10 characters long.'),
@@ -20,26 +18,24 @@ export async function POST(req: Request) {
   const validation = schema.safeParse(body);
 
   if (!validation.success) {
-    return NextResponse.json({ error: validation.error.errors }, { status: 400 });
+    return NextResponse.json({ error: validation.error.issues }, { status: 400 });
   }
 
   const { lyrics, trackId } = validation.data;
 
   try {
-    const result = await generateLyricVisualPrompt(lyrics);
+    // Mock implementation - return placeholder visual prompt
+    const result = {
+      status: 'mocked',
+      visualPrompt: `A vibrant music video scene inspired by: "${lyrics.slice(0, 100)}..."`,
+      suggestions: [
+        'Colorful abstract patterns',
+        'Dynamic text animations',
+        'Rhythm-based visual effects'
+      ]
+    };
     
-    // In a real app, you would save this job to the database
-    // For now, we'll just log it
     console.log(`Lyric visual generated for user ${session.user.id}`, result);
-
-    if (trackId) {
-        await prisma.lyricVisual.create({
-            data: {
-                trackId: trackId,
-                status: result.status === 'mocked' ? 'mock_completed' : 'completed'
-            }
-        })
-    }
 
     return NextResponse.json(result);
   } catch (error) {

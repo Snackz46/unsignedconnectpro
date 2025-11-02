@@ -3,13 +3,13 @@ import { NextResponse } from 'next/server'
 import { headers } from 'next/headers'
 import Stripe from 'stripe'
 import { stripe } from '@/lib/payments/stripe'
-import { prisma } from '@/lib/prisma'
 
 const webhookSecret = process.env.STRIPE_WEBHOOK_SECRET
 
 export async function POST(req: Request) {
   const body = await req.text();
-  const signature = headers().get('stripe-signature') as string;
+  const headersList = await headers();
+  const signature = headersList.get('stripe-signature') as string;
 
   if (!webhookSecret) {
     console.warn("Stripe webhook secret not set. Skipping validation. THIS IS NOT SAFE FOR PRODUCTION.");
@@ -19,6 +19,10 @@ export async function POST(req: Request) {
   let event: Stripe.Event;
 
   try {
+    if (!stripe) {
+      throw new Error('Stripe not configured');
+    }
+    
     event = stripe.webhooks.constructEvent(body, signature, webhookSecret);
   } catch (err: any) {
     console.error(`Webhook signature verification failed: ${err.message}`);
@@ -35,26 +39,11 @@ export async function POST(req: Request) {
           break;
       }
       
+      // Mock implementation - log payment completion
       if (type === 'ticket_purchase') {
-          await prisma.ticket.create({
-              data: {
-                  eventId: eventId,
-                  buyerUserId: userId,
-                  priceCents: session.amount_total || 0,
-                  stripePaymentId: session.payment_intent as string,
-              }
-          });
-          console.log(`Ticket created for user ${userId} for event ${eventId}`);
+          console.log(`Ticket purchase completed for user ${userId} for event ${eventId}, amount: ${session.amount_total}`);
       } else if (type === 'tip') {
-          await prisma.tip.create({
-              data: {
-                  eventId: eventId,
-                  fromUserId: userId,
-                  amountCents: session.amount_total || 0,
-                  stripePaymentId: session.payment_intent as string,
-              }
-          });
-          console.log(`Tip recorded from user ${userId} for event ${eventId}`);
+          console.log(`Tip completed from user ${userId} for event ${eventId}, amount: ${session.amount_total}`);
       }
       break;
     

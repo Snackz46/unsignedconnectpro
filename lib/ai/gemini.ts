@@ -4,15 +4,23 @@ import { GoogleGenAI } from '@google/genai';
 
 const hasApiKey = !!process.env.GEMINI_API_KEY;
 
-const ai = hasApiKey ? new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY! }) : null;
+function getAI() {
+  if (!hasApiKey) return null;
+  return new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY! });
+}
 
 export const generateLyricVisualPrompt = async (lyrics: string) => {
-  if (!hasApiKey || !ai) {
+  if (!hasApiKey) {
     console.log("Gemini: Mock mode enabled. Returning static visual prompt.");
     return {
       status: 'mocked',
       prompt: `A surreal, dreamlike animation showing musical notes turning into glowing butterflies, with the lyrics "${lyrics.substring(0, 50)}..." appearing as handwritten text in the clouds.`,
     };
+  }
+
+  const ai = getAI();
+  if (!ai) {
+    throw new Error("Gemini AI not properly configured");
   }
 
   try {

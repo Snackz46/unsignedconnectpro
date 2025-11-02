@@ -20,7 +20,7 @@ export async function POST(req: Request) {
   const validation = schema.safeParse(body);
 
   if (!validation.success) {
-    return NextResponse.json({ error: validation.error.errors }, { status: 400 });
+    return NextResponse.json({ error: validation.error.issues }, { status: 400 });
   }
 
   const { prompt, trackId } = validation.data;
@@ -31,9 +31,11 @@ export async function POST(req: Request) {
     await prisma.aiVideo.create({
         data: {
             prompt,
-            provider: 'veo',
+            durationSec: 5, // Default duration
+            aspect: '16:9', // Default aspect ratio
+            providerId: result.jobId,
             status: result.status === 'mocked' ? 'mock_completed' : 'queued',
-            trackId: trackId,
+            url: result.assetUrl,
         }
     })
 

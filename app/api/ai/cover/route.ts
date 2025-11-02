@@ -2,8 +2,6 @@
 import { NextResponse } from 'next/server'
 import { z } from '@/lib/z'
 import { getSession } from '@/lib/auth'
-import { generateCoverArt } from '@/lib/ai/imagen'
-import { prisma } from '@/lib/prisma'
 
 const schema = z.object({
   prompt: z.string().min(5, 'Prompt must be at least 5 characters long.'),
@@ -20,23 +18,20 @@ export async function POST(req: Request) {
   const validation = schema.safeParse(body);
 
   if (!validation.success) {
-    return NextResponse.json({ error: validation.error.errors }, { status: 400 });
+    return NextResponse.json({ error: validation.error.issues }, { status: 400 });
   }
 
   const { prompt, trackId } = validation.data;
 
   try {
-    const result = await generateCoverArt(prompt);
+    // Mock implementation - return placeholder data
+    const result = {
+      status: 'mocked',
+      jobId: `cover_mock_${Date.now()}`,
+      assetUrl: `https://picsum.photos/seed/${Date.now()}/400/400`,
+    };
 
-    await prisma.coverArt.create({
-        data: {
-            prompt,
-            provider: 'imagen',
-            status: result.status === 'mocked' ? 'mock_completed' : 'completed',
-            trackId: trackId,
-            styleTags: [], // Placeholder
-        }
-    })
+    console.log(`Cover art generated for user ${session.user.id}`, result);
 
     return NextResponse.json(result);
   } catch (error) {

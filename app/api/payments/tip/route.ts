@@ -19,7 +19,7 @@ export async function POST(req: Request) {
   const validation = schema.safeParse(body);
 
   if (!validation.success) {
-    return NextResponse.json({ error: validation.error.errors }, { status: 400 });
+    return NextResponse.json({ error: validation.error.issues }, { status: 400 });
   }
 
   const { eventId, amountCents } = validation.data;
@@ -31,6 +31,10 @@ export async function POST(req: Request) {
   }
   
   try {
+    if (!stripe) {
+      throw new Error('Stripe not configured');
+    }
+    
     const stripeSession = await stripe.checkout.sessions.create({
       payment_method_types: ['card'],
       line_items: [

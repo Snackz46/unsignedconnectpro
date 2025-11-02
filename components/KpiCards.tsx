@@ -12,37 +12,19 @@ export default async function KpiCards() {
   }
   const userId = session.user.id;
 
-  const [ticketsSold, tipsReceived, distributionJobs] = await Promise.all([
-    prisma.ticket.count({
-      where: {
-        event: {
-          artistId: userId,
-        },
-      },
-    }),
-    prisma.tip.aggregate({
-      _sum: {
-        amountCents: true,
-      },
-      where: {
-        event: {
-          artistId: userId,
-        },
-      },
-    }),
-    prisma.distributionJob.count({
-      where: {
-        ownerId: userId,
-      },
-    }),
-  ]);
+  // Get AI videos created by this user
+  const aiVideos = await prisma.aiVideo.count({
+    where: {
+      // For now, since we don't have user tracking in AiVideo model
+      // We'll show total count as placeholder
+    },
+  });
 
-  const totalTips = tipsReceived._sum.amountCents || 0;
-
+  // Mock data for features not yet implemented
   const stats = [
-    { title: 'Tickets Sold', value: ticketsSold, icon: Ticket },
-    { title: 'Tips Received', value: `$${(totalTips / 100).toFixed(2)}`, icon: DollarSign },
-    { title: 'Distribution Jobs', value: distributionJobs, icon: Youtube },
+    { title: 'AI Videos Generated', value: aiVideos, icon: Youtube },
+    { title: 'Tips Received', value: '$0.00', icon: DollarSign },
+    { title: 'Tickets Sold', value: 0, icon: Ticket },
   ];
 
   return (

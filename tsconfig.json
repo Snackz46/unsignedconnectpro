@@ -44,6 +44,9 @@
     "**/*.tsx"
   ],
   "exclude": [
-    "node_modules"
+    "node_modules",
+    "functions",
+    "public",
+    "vite.config.ts"
   ]
 }

@@ -4,15 +4,23 @@ import { GoogleGenAI } from '@google/genai';
 
 const hasApiKey = !!process.env.IMAGEN_API_KEY;
 
-const ai = hasApiKey ? new GoogleGenAI({ apiKey: process.env.IMAGEN_API_KEY! }) : null;
+function getAI() {
+  if (!hasApiKey) return null;
+  return new GoogleGenAI({ apiKey: process.env.IMAGEN_API_KEY! });
+}
 
 export const generateCoverArt = async (prompt: string) => {
-  if (!hasApiKey || !ai) {
+  if (!hasApiKey) {
     console.log("Imagen: Mock mode enabled. Returning static image URL.");
     return {
       status: 'mocked',
       assetUrl: `https://picsum.photos/seed/${Date.now()}/1024/1024`,
     };
+  }
+
+  const ai = getAI();
+  if (!ai) {
+    throw new Error("Imagen AI not properly configured");
   }
 
   try {

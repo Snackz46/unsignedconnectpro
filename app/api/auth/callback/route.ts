@@ -1,5 +1,5 @@
 
-import { createSupabaseServerClient } from '@/lib/supabaseClient'
+import { createSupabaseServerClient } from '@/lib/supabaseServer'
 import { NextResponse } from 'next/server'
 import { NextRequest } from 'next/server'
 

@@ -1,9 +1,11 @@
 
 import Stripe from 'stripe';
 
-export const stripe = new Stripe(process.env.STRIPE_SECRET_KEY ?? '', {
-  apiVersion: '2024-04-10',
-  typescript: true,
-});
-
 export const isStripeEnabled = !!process.env.STRIPE_SECRET_KEY;
+
+export const stripe = isStripeEnabled 
+  ? new Stripe(process.env.STRIPE_SECRET_KEY!, {
+      apiVersion: '2025-10-29.clover',
+      typescript: true,
+    })
+  : null;
