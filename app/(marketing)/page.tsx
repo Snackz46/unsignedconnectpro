@@ -85,6 +85,9 @@ export default function MarketingPage() {
         <div className="text-center mb-12">
             <h1 className="text-5xl font-bold tracking-tighter">Unsigned Connect Pro</h1>
             <p className="text-lg text-muted-foreground mt-2">All the tools you need to launch your music career.</p>
+            <div className="mt-4 inline-flex items-center px-3 py-1 rounded-full text-xs bg-purple-900/50 border border-purple-700 text-purple-300">
+              🚀 Demo Mode - No real emails sent
+            </div>
         </div>
       <Card className="w-full max-w-sm">
         <CardHeader className="text-center">
@@ -95,16 +98,18 @@ export default function MarketingPage() {
         </CardHeader>
         <CardContent>
           {submitted ? (
-            <div className="text-center p-4 bg-green-900/50 border border-green-700 rounded-md">
-                <p>Email sent! For demo purposes, <button 
+            <div className="text-center p-4 bg-blue-900/50 border border-blue-700 rounded-md">
+                <p className="mb-3">🎉 Welcome to the demo!</p>
+                <p className="text-sm text-gray-300 mb-4">In a real app, you'd receive an email with a magic link.</p>
+                <button 
                   onClick={() => {
                     localStorage.setItem('mock_session', JSON.stringify({ email }));
                     router.push('/dashboard');
                   }}
-                  className="text-blue-400 underline hover:text-blue-300"
+                  className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-md transition-colors"
                 >
-                  click here to continue to dashboard
-                </button></p>
+                  Continue to Dashboard →
+                </button>
             </div>
           ) : (
             <form onSubmit={handleSignIn} className="space-y-4">
