@@ -1,6 +1,7 @@
 'use client'
 // Fix: Import React to use types like React.FormEvent.
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
+import { useRouter } from 'next/navigation'
 import { createSupabaseClient } from '@/lib/supabaseClient'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -10,8 +11,27 @@ export default function MarketingPage() {
   const [email, setEmail] = useState('')
   const [submitted, setSubmitted] = useState(false)
   const [loading, setLoading] = useState(false)
+  const [authLoading, setAuthLoading] = useState(true)
   const [error, setError] = useState('')
+  const router = useRouter()
   const supabase = createSupabaseClient()
+
+  useEffect(() => {
+    const checkSession = async () => {
+      try {
+        const { data: { session } } = await supabase.auth.getSession();
+        if (session) {
+          router.push('/dashboard');
+          return;
+        }
+      } catch (err) {
+        console.error('Error checking session:', err);
+      }
+      setAuthLoading(false);
+    };
+
+    checkSession();
+  }, [router, supabase.auth]);
 
   const handleSignIn = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -31,6 +51,14 @@ export default function MarketingPage() {
     } finally {
       setLoading(false)
     }
+  }
+
+  if (authLoading) {
+    return (
+      <div className="flex items-center justify-center min-h-[calc(100vh-10rem)]">
+        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-white"></div>
+      </div>
+    );
   }
 
   return (
