@@ -1,8 +1,9 @@
-// Mock authentication client for demo purposes
+// Mock authentication client for demo purposes - Version 2.0
 class MockSupabaseClient {
   auth = {
     signInWithOtp: async ({ email }: { email: string }) => {
-      console.log('Mock: Sending magic link to', email);
+      console.log('✅ MOCK AUTHENTICATION: Sending magic link to', email);
+      console.log('✅ NO REAL NETWORK CALLS MADE');
       // Simulate successful email sending
       await new Promise(resolve => setTimeout(resolve, 1000)); // Simulate network delay
       return { error: null };
@@ -11,6 +12,7 @@ class MockSupabaseClient {
       // Check if user is "logged in" via localStorage
       const mockSession = localStorage.getItem('mock_session');
       if (mockSession) {
+        console.log('✅ MOCK SESSION FOUND:', JSON.parse(mockSession));
         return {
           data: {
             session: {
@@ -19,6 +21,7 @@ class MockSupabaseClient {
           }
         };
       }
+      console.log('✅ NO MOCK SESSION FOUND');
       return { data: { session: null } };
     }
   };
@@ -28,9 +31,11 @@ class MockSupabaseClient {
 export function createSupabaseClient() {
   // Only create client in browser environment
   if (typeof window === 'undefined') {
+    console.log('⚠️ Server-side environment detected, returning null');
     return null;
   }
   
-  console.log('Using mock Supabase client for demo');
+  console.log('🚀 USING MOCK SUPABASE CLIENT FOR DEMO - NO REAL API CALLS');
+  console.log('🔒 All authentication is simulated locally');
   return new MockSupabaseClient() as any;
 }
