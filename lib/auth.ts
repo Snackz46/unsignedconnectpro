@@ -1,6 +1,5 @@
 
 import { createSupabaseServerClient } from './supabaseServer';
-import 'server-only';
 
 export const getSession = async () => {
   const supabase = createSupabaseServerClient();

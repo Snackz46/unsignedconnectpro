@@ -1,8 +1,8 @@
-import { createServerComponentClient } from "@supabase/auth-helpers-nextjs";
-import { cookies } from "next/headers";
-import 'server-only';
-
-// For server-side usage only
+// Mock server-side Supabase client for demo
 export function createSupabaseServerClient() {
-  return createServerComponentClient({ cookies });
+  return {
+    auth: {
+      getSession: async () => ({ data: { session: null } })
+    }
+  };
 }
