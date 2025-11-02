@@ -107,6 +107,7 @@ export default function MarketingPage() {
                 onChange={(e) => setEmail(e.target.value)}
                 required
                 disabled={loading}
+                className="text-white bg-gray-800 border-gray-600 placeholder:text-gray-400"
               />
               <Button type="submit" className="w-full" disabled={loading}>
                 {loading ? 'Sending...' : 'Sign In with Email'}

@@ -7,16 +7,21 @@ export function createSupabaseClient() {
     return null;
   }
   
-  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  // Clean environment variables by removing any whitespace/newlines
+  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL?.trim();
+  const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY?.trim();
   
   if (!supabaseUrl || !supabaseAnonKey) {
     console.error('Missing Supabase environment variables:', {
       url: !!supabaseUrl,
-      key: !!supabaseAnonKey
+      key: !!supabaseAnonKey,
+      urlValue: supabaseUrl,
+      keyLength: supabaseAnonKey?.length
     });
     return null;
   }
+  
+  console.log('Creating Supabase client with URL:', supabaseUrl);
   
   return createBrowserClient(supabaseUrl, supabaseAnonKey);
 }
