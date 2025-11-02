@@ -1,0 +1,73 @@
+{
+  "collections": {
+    "virtual_events": {
+      "doc_id": "{eventId}",
+      "description": "Stores details for each virtual live performance.",
+      "fields": {
+        "title": "Neon Dreams Album Release Party",
+        "artistId": "{uid}",
+        "startAt": "Timestamp",
+        "endAt": "Timestamp | null",
+        "status": "scheduled | live | ended",
+        "provider": "mux",
+        "providerStreamId": "mux_stream_id_xyz",
+        "providerPlaybackId": "mux_playback_id_abc",
+        "accessType": "ticket",
+        "priceCents": 500,
+        "currency": "usd",
+        "thumbnailUrl": "https://...",
+        "tags": ["album release", "live"],
+        "description": "Come celebrate the release of my new album!",
+        "createdAt": "Timestamp",
+        "updatedAt": "Timestamp"
+      },
+      "subcollections": {
+        "tickets": {
+          "doc_id": "{uid}",
+          "description": "Maps users to events they have access to.",
+          "fields": {
+            "hasAccess": true,
+            "purchaseId": "stripe_pi_123",
+            "priceCents": 500,
+            "createdAt": "Timestamp"
+          }
+        },
+        "chat": {
+          "doc_id": "{messageId}",
+          "description": "Stores all chat messages for an event.",
+          "fields": {
+            "uid": "{uid}",
+            "displayName": "Fan123",
+            "text": "This is amazing!",
+            "type": "msg",
+            "createdAt": "Timestamp"
+          }
+        },
+        "tips": {
+          "doc_id": "{tipId}",
+          "description": "Logs all tips for an event.",
+          "fields": {
+            "uid": "{uid}",
+            "amountCents": 500,
+            "currency": "usd",
+            "stripePaymentIntentId": "pi_abc123",
+            "createdAt": "Timestamp"
+          }
+        }
+      }
+    },
+    "virtual_event_vod": {
+      "doc_id": "{eventId}",
+      "description": "Stores VOD information after a stream ends.",
+      "fields": {
+        "vodPlaybackId": "mux_vod_playback_id",
+        "chapters": [
+          { "label": "Show Start", "t": 0 },
+          { "label": "City Lights", "t": 180 }
+        ],
+        "duration": 3600,
+        "publishedAt": "Timestamp"
+      }
+    }
+  }
+}

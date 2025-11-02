@@ -1,0 +1,6 @@
+category,name,contact_type,genres,city,state,country,website,email,phone,socials_json,tags,notes,is_verified
+Blog & Magazine,Pitchfork,Blog & Magazine,"Indie;Alternative;Rock",New York,NY,USA,https://pitchfork.com,submissions@pitchfork.com,212-555-0101,"{""twitter"": ""@pitchfork""}","{""influential"",""reviews""}","Leading voice in independent music.",true
+Radio Station & DJ,KEXP 90.3 FM,Radio Station & DJ,"Alternative;Indie Rock",Seattle,WA,USA,https://kexp.org,djonair@kexp.org,206-555-0102,"{""instagram"": ""kexp""}","{""live sessions"",""non-profit""}","Listener-powered radio.",true
+Label & A&R,Sub Pop Records,Label & A&R,"Indie;Grunge;Alternative",Seattle,WA,USA,https://www.subpop.com,info@subpop.com,206-555-0103,"{""twitter"": ""@subpop""}","{""legendary"",""seattle sound""}","Launched Nirvana, Soundgarden.",true
+Venue & Promoter,The Echo Lounge,Venue & Promoter,"Indie;Rock",Los Angeles,CA,USA,https://www.thelodgeecho.com/,booking@thelodgeecho.com,213-555-0104,"{""instagram"": ""echoplexla""}","{""historic venue""}","",false
+Playlist Curator,Majestic Casual,Playlist Curator,"Electronic;Chillwave",Global,,,https://majesticcasual.com,submit@majesticcasual.com,,"{""youtube"": ""majesticcasual""}","{""visuals"",""chill""}","Influential YouTube channel and label.",true

@@ -1,0 +1,19 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite" // Dev only; switch to postgresql in prod
+  url      = "file:./dev.db"
+}
+
+model AiVideo {
+  id          String   @id @default(cuid())
+  createdAt   DateTime @default(now())
+  prompt      String
+  durationSec Int
+  aspect      String
+  providerId  String?
+  status      String   @default("queued")
+  url         String?
+}
