@@ -96,7 +96,15 @@ export default function MarketingPage() {
         <CardContent>
           {submitted ? (
             <div className="text-center p-4 bg-green-900/50 border border-green-700 rounded-md">
-                <p>Email sent!</p>
+                <p>Email sent! For demo purposes, <button 
+                  onClick={() => {
+                    localStorage.setItem('mock_session', JSON.stringify({ email }));
+                    router.push('/dashboard');
+                  }}
+                  className="text-blue-400 underline hover:text-blue-300"
+                >
+                  click here to continue to dashboard
+                </button></p>
             </div>
           ) : (
             <form onSubmit={handleSignIn} className="space-y-4">
