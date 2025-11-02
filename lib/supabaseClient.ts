@@ -7,19 +7,9 @@ export function createSupabaseClient() {
     return null;
   }
   
-  // Clean environment variables by removing any whitespace/newlines
-  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL?.trim();
-  const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY?.trim();
-  
-  if (!supabaseUrl || !supabaseAnonKey) {
-    console.error('Missing Supabase environment variables:', {
-      url: !!supabaseUrl,
-      key: !!supabaseAnonKey,
-      urlValue: supabaseUrl,
-      keyLength: supabaseAnonKey?.length
-    });
-    return null;
-  }
+  // Hardcoded values to bypass environment variable issues
+  const supabaseUrl = "https://wwrmuodhzbihiawxhfct.supabase.co";
+  const supabaseAnonKey = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Ind3cm11b2RoemJpaGlhd3hoZmN0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjAyNzk3OTksImV4cCI6MjA3NTg1NTc5OX0.bh6DzLC3B2-l_FyqYASv58yh77l9MJafwZ-vdPc7RV8";
   
   console.log('Creating Supabase client with URL:', supabaseUrl);
   
