@@ -45,8 +45,10 @@ export default function MarketingPage() {
     try {
       const supabaseClient = createSupabaseClient();
       if (!supabaseClient) {
-        throw new Error('Supabase client not available');
+        throw new Error('Authentication service not available. Please check your connection and try again.');
       }
+      
+      console.log('Attempting to sign in with email:', email);
       
       const { error } = await supabaseClient.auth.signInWithOtp({
         email,
@@ -54,10 +56,17 @@ export default function MarketingPage() {
           emailRedirectTo: `${window.location.origin}/dashboard`,
         },
       })
-      if (error) throw error
+      
+      if (error) {
+        console.error('Supabase auth error:', error);
+        throw error;
+      }
+      
+      console.log('Email sent successfully');
       setSubmitted(true)
     } catch (err: any) {
-      setError(err.message)
+      console.error('Sign in error:', err);
+      setError(err.message || 'An unexpected error occurred. Please try again.')
     } finally {
       setLoading(false)
     }
