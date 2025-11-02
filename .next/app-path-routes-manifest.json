@@ -1,0 +1,20 @@
+{
+  "/(marketing)/page": "/",
+  "/_global-error/page": "/_global-error",
+  "/_not-found/page": "/_not-found",
+  "/api/ai/cover/route": "/api/ai/cover",
+  "/api/ai/lyric-visual/route": "/api/ai/lyric-visual",
+  "/api/ai/video/route": "/api/ai/video",
+  "/api/auth/callback/route": "/api/auth/callback",
+  "/api/distribute/route": "/api/distribute",
+  "/api/live/create-event/route": "/api/live/create-event",
+  "/api/live/ticket/route": "/api/live/ticket",
+  "/api/payments/checkout/route": "/api/payments/checkout",
+  "/api/payments/tip/route": "/api/payments/tip",
+  "/api/payments/webhook/route": "/api/payments/webhook",
+  "/dashboard/page": "/dashboard",
+  "/gigs/page": "/gigs",
+  "/industry/page": "/industry",
+  "/live/page": "/live",
+  "/page": "/"
+}

@@ -1,14 +1,43 @@
 
-import { getSession } from "@/lib/auth"
-import { redirect } from "next/navigation"
+'use client'
+
+import { useEffect, useState } from 'react';
+import { useRouter } from 'next/navigation';
+import { createSupabaseClient } from '@/lib/supabaseClient';
 import KpiCards from "@/components/KpiCards"
 import { Suspense } from "react"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 
-export default async function DashboardPage() {
-  const session = await getSession()
+export default function DashboardPage() {
+  const [session, setSession] = useState<any>(null);
+  const [loading, setLoading] = useState(true);
+  const router = useRouter();
+  const supabase = createSupabaseClient();
+
+  useEffect(() => {
+    const checkSession = async () => {
+      const { data: { session } } = await supabase.auth.getSession();
+      if (!session) {
+        router.push('/');
+      } else {
+        setSession(session);
+      }
+      setLoading(false);
+    };
+
+    checkSession();
+  }, [router, supabase.auth]);
+
+  if (loading) {
+    return (
+      <div className="flex items-center justify-center min-h-[calc(100vh-10rem)]">
+        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-white"></div>
+      </div>
+    );
+  }
+
   if (!session) {
-    redirect('/')
+    return null; // Router will redirect
   }
 
   return (
@@ -49,3 +78,4 @@ function DashboardSkeleton() {
         </div>
     )
 }
+

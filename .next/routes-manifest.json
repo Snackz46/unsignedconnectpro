@@ -1,0 +1,146 @@
+{
+  "version": 3,
+  "pages404": true,
+  "caseSensitive": false,
+  "basePath": "",
+  "redirects": [
+    {
+      "source": "/:path+/",
+      "destination": "/:path+",
+      "internal": true,
+      "priority": true,
+      "statusCode": 308,
+      "regex": "^(?:/((?:[^/]+?)(?:/(?:[^/]+?))*))/$"
+    }
+  ],
+  "headers": [],
+  "rewrites": {
+    "beforeFiles": [],
+    "afterFiles": [],
+    "fallback": []
+  },
+  "dynamicRoutes": [],
+  "staticRoutes": [
+    {
+      "page": "/",
+      "regex": "^/(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/(?:/)?$"
+    },
+    {
+      "page": "/_global-error",
+      "regex": "^/_global\\-error(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/_global\\-error(?:/)?$"
+    },
+    {
+      "page": "/_not-found",
+      "regex": "^/_not\\-found(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/_not\\-found(?:/)?$"
+    },
+    {
+      "page": "/api/ai/cover",
+      "regex": "^/api/ai/cover(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/ai/cover(?:/)?$"
+    },
+    {
+      "page": "/api/ai/lyric-visual",
+      "regex": "^/api/ai/lyric\\-visual(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/ai/lyric\\-visual(?:/)?$"
+    },
+    {
+      "page": "/api/ai/video",
+      "regex": "^/api/ai/video(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/ai/video(?:/)?$"
+    },
+    {
+      "page": "/api/auth/callback",
+      "regex": "^/api/auth/callback(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/auth/callback(?:/)?$"
+    },
+    {
+      "page": "/api/distribute",
+      "regex": "^/api/distribute(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/distribute(?:/)?$"
+    },
+    {
+      "page": "/api/live/create-event",
+      "regex": "^/api/live/create\\-event(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/live/create\\-event(?:/)?$"
+    },
+    {
+      "page": "/api/live/ticket",
+      "regex": "^/api/live/ticket(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/live/ticket(?:/)?$"
+    },
+    {
+      "page": "/api/payments/checkout",
+      "regex": "^/api/payments/checkout(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/payments/checkout(?:/)?$"
+    },
+    {
+      "page": "/api/payments/tip",
+      "regex": "^/api/payments/tip(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/payments/tip(?:/)?$"
+    },
+    {
+      "page": "/api/payments/webhook",
+      "regex": "^/api/payments/webhook(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/payments/webhook(?:/)?$"
+    },
+    {
+      "page": "/dashboard",
+      "regex": "^/dashboard(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/dashboard(?:/)?$"
+    },
+    {
+      "page": "/gigs",
+      "regex": "^/gigs(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/gigs(?:/)?$"
+    },
+    {
+      "page": "/industry",
+      "regex": "^/industry(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/industry(?:/)?$"
+    },
+    {
+      "page": "/live",
+      "regex": "^/live(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/live(?:/)?$"
+    }
+  ],
+  "dataRoutes": [],
+  "rsc": {
+    "header": "rsc",
+    "varyHeader": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch",
+    "prefetchHeader": "next-router-prefetch",
+    "didPostponeHeader": "x-nextjs-postponed",
+    "contentTypeHeader": "text/x-component",
+    "suffix": ".rsc",
+    "prefetchSuffix": ".prefetch.rsc",
+    "prefetchSegmentHeader": "next-router-segment-prefetch",
+    "prefetchSegmentSuffix": ".segment.rsc",
+    "prefetchSegmentDirSuffix": ".segments",
+    "clientParamParsing": false,
+    "dynamicRSCPrerender": false
+  },
+  "rewriteHeaders": {
+    "pathHeader": "x-nextjs-rewritten-path",
+    "queryHeader": "x-nextjs-rewritten-query"
+  }
+}
