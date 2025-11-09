@@ -1,0 +1,29 @@
+name: Prisma DB Push (manual)
+
+on:
+  workflow_dispatch:
+    inputs:
+      prisma_command:
+        description: 'Prisma command to run'
+        required: false
+        default: 'db push --accept-data-loss'
+
+jobs:
+  push-schema:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run Prisma command
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: npx prisma ${{ github.event.inputs.prisma_command }}
